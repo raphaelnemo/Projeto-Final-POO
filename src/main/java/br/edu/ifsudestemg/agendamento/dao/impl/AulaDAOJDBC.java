@@ -2,10 +2,14 @@ package br.edu.ifsudestemg.agendamento.dao.impl;
 
 import br.edu.ifsudestemg.agendamento.dao.AulaDAO;
 import br.edu.ifsudestemg.agendamento.model.AulaOficina;
+import br.edu.ifsudestemg.agendamento.model.ModalidadeAula;
 
-import java.util.Collections;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * Implementação JDBC do repositório de {@link AulaOficina}.
@@ -35,13 +39,36 @@ public class AulaDAOJDBC implements AulaDAO {
 
     @Override
     public List<AulaOficina> listarTodas() {
-        // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM aulas_oficinas)
-        return Collections.emptyList();
+        // TODO: Beatriz - Implementar SQL via PreparedStatement populando um ArrayList<AulaOficina>
+        return new ArrayList<>();
     }
 
     @Override
     public List<AulaOficina> listarPorInstrutor(Long instrutorId) {
         // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM aulas_oficinas WHERE instrutor_id = ?)
-        return Collections.emptyList();
+        return new ArrayList<>();
+    }
+
+    @Override
+    public List<AulaOficina> filtrarPorModalidade(ModalidadeAula modalidade) {
+        // TODO: Beatriz - Exemplo de manipulação de coleções (ArrayList + Streams) exigido no edital
+        return listarTodas().stream()
+                .filter(a -> a.getModalidade() == modalidade)
+                .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    @Override
+    public List<AulaOficina> filtrarDisponiveisNoHorario(LocalDateTime inicio, LocalDateTime fim) {
+        // TODO: Beatriz - Filtrar horários disponíveis usando ArrayList/Streams
+        return listarTodas().stream()
+                .filter(a -> a.verificarDisponibilidade(inicio, fim))
+                .collect(Collectors.toCollection(ArrayList::new));
+    }
+
+    @Override
+    public Map<ModalidadeAula, List<AulaOficina>> agruparPorModalidade() {
+        // TODO: Beatriz - Relatório/agrupamento em memória por categoria usando Map e Streams
+        return listarTodas().stream()
+                .collect(Collectors.groupingBy(AulaOficina::getModalidade));
     }
 }

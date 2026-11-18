@@ -3,7 +3,7 @@ package br.edu.ifsudestemg.agendamento.dao.impl;
 import br.edu.ifsudestemg.agendamento.dao.UsuarioDAO;
 import br.edu.ifsudestemg.agendamento.model.Usuario;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -41,7 +41,7 @@ public class UsuarioDAOJDBC implements UsuarioDAO {
 
     @Override
     public List<Usuario> listarTodos() {
-        // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM usuarios)
-        return Collections.emptyList();
+        // TODO: Beatriz - Implementar SQL via PreparedStatement populando um ArrayList<Usuario>
+        return new ArrayList<>();
     }
 }

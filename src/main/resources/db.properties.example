@@ -1,0 +1,8 @@
+# ============================================================================
+# Exemplo de arquivo de configuração de Banco de Dados (NÃO coloque senhas reais aqui)
+# Copie este arquivo para "db.properties" (que já está no .gitignore)
+# TODO: Daniel - Ajustar URL, usuário e senha local conforme seu ambiente MySQL
+# ============================================================================
+db.url=jdbc:mysql://localhost:3306/db_agendamento_aulas?useSSL=false&serverTimezone=America/Sao_Paulo&allowPublicKeyRetrieval=true
+db.user=root
+db.password=SUA_SENHA_AQUI

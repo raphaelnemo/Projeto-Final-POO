@@ -55,6 +55,16 @@ public class AulaOficina implements Agendavel {
         return semConflitoHorario && vagasTotais > 0;
     }
 
+    /**
+     * Sobrecarga de método (Overloading): verifica disponibilidade informando data/hora inicial e duração em horas.
+     */
+    public boolean verificarDisponibilidade(LocalDateTime inicio, int duracaoHoras) {
+        if (inicio == null || duracaoHoras <= 0) {
+            return false;
+        }
+        return verificarDisponibilidade(inicio, inicio.plusHours(duracaoHoras));
+    }
+
     @Override
     public BigDecimal calcularValorTotal() {
         if (espaco != null && espaco.getValorHora() != null && dataHoraInicio != null && dataHoraFim != null) {
@@ -62,6 +72,18 @@ public class AulaOficina implements Agendavel {
             return espaco.getValorHora().multiply(BigDecimal.valueOf(horas));
         }
         return valorInscricao != null ? valorInscricao : BigDecimal.ZERO;
+    }
+
+    /**
+     * Sobrecarga de método (Overloading): calcula o valor total aplicando um percentual de desconto (0 a 100).
+     */
+    public BigDecimal calcularValorTotal(BigDecimal percentualDesconto) {
+        BigDecimal base = calcularValorTotal();
+        if (percentualDesconto == null || percentualDesconto.compareTo(BigDecimal.ZERO) <= 0) {
+            return base;
+        }
+        BigDecimal fator = BigDecimal.ONE.subtract(percentualDesconto.divide(BigDecimal.valueOf(100)));
+        return base.multiply(fator.max(BigDecimal.ZERO));
     }
 
     public Long getId() {

@@ -13,7 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
+<!-- TODO: Dudu (Eduardo) - Refinar layout no Scene Builder mantendo os fx:id para o Guilherme -->
 <BorderPane prefHeight="540.0" prefWidth="800.0"
+            stylesheets="@../css/style.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.edu.ifsudestemg.agendamento.controller.EspacoController">

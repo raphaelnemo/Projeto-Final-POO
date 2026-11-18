@@ -3,7 +3,7 @@ package br.edu.ifsudestemg.agendamento.dao.impl;
 import br.edu.ifsudestemg.agendamento.dao.EspacoDAO;
 import br.edu.ifsudestemg.agendamento.model.Espaco;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,13 +35,13 @@ public class EspacoDAOJDBC implements EspacoDAO {
 
     @Override
     public List<Espaco> listarTodos() {
-        // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM espacos)
-        return Collections.emptyList();
+        // TODO: Beatriz - Implementar SQL via PreparedStatement populando um ArrayList<Espaco>
+        return new ArrayList<>();
     }
 
     @Override
     public List<Espaco> listarPorProprietario(Long proprietarioId) {
         // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM espacos WHERE proprietario_id = ?)
-        return Collections.emptyList();
+        return new ArrayList<>();
     }
 }

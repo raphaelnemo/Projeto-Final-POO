@@ -1,0 +1,34 @@
+/* ============================================================================
+ * Folha de Estilo Global - Sistema de Agendamento de Aulas e Oficinas
+ * TODO: Dudu (Eduardo) - Personalizar cores, fontes, espaçamentos e estados hover
+ * ============================================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "System", sans-serif;
+    -fx-background-color: #f8fafc;
+}
+
+.button {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 7px 14px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+.text-field, .password-field, .text-area, .combo-box, .date-picker {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #cbd5e1;
+}
+
+.table-view {
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-border-color: #cbd5e1;
+}

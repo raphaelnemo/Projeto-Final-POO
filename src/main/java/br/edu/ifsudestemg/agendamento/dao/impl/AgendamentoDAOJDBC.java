@@ -3,7 +3,7 @@ package br.edu.ifsudestemg.agendamento.dao.impl;
 import br.edu.ifsudestemg.agendamento.dao.AgendamentoDAO;
 import br.edu.ifsudestemg.agendamento.model.Agendamento;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,19 +35,19 @@ public class AgendamentoDAOJDBC implements AgendamentoDAO {
 
     @Override
     public List<Agendamento> listarTodos() {
-        // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM agendamentos)
-        return Collections.emptyList();
+        // TODO: Beatriz - Implementar SQL via PreparedStatement populando um ArrayList<Agendamento>
+        return new ArrayList<>();
     }
 
     @Override
     public List<Agendamento> listarPorAluno(Long alunoId) {
         // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM agendamentos WHERE aluno_id = ?)
-        return Collections.emptyList();
+        return new ArrayList<>();
     }
 
     @Override
     public List<Agendamento> listarPorAula(Long aulaId) {
         // TODO: Beatriz - Implementar SQL via PreparedStatement (SELECT * FROM agendamentos WHERE aula_id = ?)
-        return Collections.emptyList();
+        return new ArrayList<>();
     }
 }
