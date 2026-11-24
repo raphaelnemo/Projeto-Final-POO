@@ -40,6 +40,7 @@ CREATE TABLE `sala` (
     `numero` VARCHAR(10),
     `referencia` TEXT,
     `id_proprietario` INT NOT NULL,
+    `descricao` TEXT,
     FOREIGN KEY (`id_proprietario`)
 	REFERENCES `usuario` (`usuario_id`)
 );
