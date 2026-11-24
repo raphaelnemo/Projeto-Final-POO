@@ -9,7 +9,7 @@ CREATE TABLE `usuario` (
     `telefone` CHAR(11) NOT NULL,
     `data_nacimento` DATE,
     `cpf` CHAR(11) NOT NULL,
-    `senha` VARCHAR(80)
+    `senha` VARCHAR(80) NOT NULL
 );
 
 CREATE TABLE `professor` (
@@ -20,7 +20,7 @@ CREATE TABLE `professor` (
     `data_nacimento` DATE,
     `qualificacao` TEXT NOT NULL,
     `cpf` CHAR(11) NOT NULL,
-    `senha` VARCHAR(80)
+    `senha` VARCHAR(80) NOT NULL
 );
 
 CREATE TABLE `aula` (
