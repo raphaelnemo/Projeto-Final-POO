@@ -7,7 +7,9 @@ CREATE TABLE `usuario` (
     `nome` VARCHAR(80) NOT NULL,
     `email` VARCHAR(80) NOT NULL,
     `telefone` CHAR(11) NOT NULL,
-    `data_nacimento` DATE
+    `data_nacimento` DATE,
+    `cpf` CHAR(11) NOT NULL,
+    `senha` VARCHAR(80)
 );
 
 CREATE TABLE `professor` (
@@ -16,7 +18,9 @@ CREATE TABLE `professor` (
     `email` VARCHAR(80) NOT NULL,
     `telefone` CHAR(11) NOT NULL,
     `data_nacimento` DATE,
-    `qualificacao` TEXT NOT NULL
+    `qualificacao` TEXT NOT NULL,
+    `cpf` CHAR(11) NOT NULL,
+    `senha` VARCHAR(80)
 );
 
 CREATE TABLE `aula` (
