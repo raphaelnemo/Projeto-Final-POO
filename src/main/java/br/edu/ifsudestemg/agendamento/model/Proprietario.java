@@ -1,4 +1,5 @@
 package br.edu.ifsudestemg.agendamento.model;
+import br.edu.ifsudestemg.agendamento.exception.ValidacaoException;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,14 +17,14 @@ public class Proprietario extends Usuario {
         super();
     }
 
-    public Proprietario(String nome, String email, String senha, String cpfCnpj, String chavePix) {
+    public Proprietario(String nome, String email, String senha, String cpfCnpj, String chavePix) throws ValidacaoException {
         super(nome, email, senha, cpfCnpj);
-        this.chavePix = chavePix;
+        setChavePix(chavePix);
     }
 
-    public Proprietario(Long id, String nome, String email, String senha, String telefone, String cpfCnpj, String chavePix) {
+    public Proprietario(Long id, String nome, String email, String senha, String telefone, String cpfCnpj, String chavePix) throws ValidacaoException {
         super(id, nome, email, senha, telefone, cpfCnpj);
-        this.chavePix = chavePix;
+        setChavePix(chavePix);
     }
 
     @Override
@@ -35,8 +36,11 @@ public class Proprietario extends Usuario {
         return chavePix;
     }
 
-    public void setChavePix(String chavePix) {
-        this.chavePix = chavePix;
+    public void setChavePix(String chavePix) throws ValidacaoException {
+        if (chavePix == null || chavePix.trim().isEmpty()) {
+            throw new ValidacaoException("A chave PIX é obrigatória.");
+        }
+        this.chavePix = chavePix.trim();
     }
 
     public List<Espaco> getEspacosCadastrados() {

@@ -2,6 +2,8 @@ package br.edu.ifsudestemg.agendamento.model;
 
 import java.util.Objects;
 
+import br.edu.ifsudestemg.agendamento.exception.ValidacaoException;
+
 /**
  * Superclasse abstrata que representa um usuário genérico do sistema.
  * Demonstra encapsulamento, herança, polimorfismo, sobrecarga de construtores
@@ -19,17 +21,17 @@ public abstract class Usuario {
     protected Usuario() {
     }
 
-    protected Usuario(String nome, String email, String senha, String cpfCnpj) {
+    protected Usuario(String nome, String email, String senha, String cpfCnpj) throws ValidacaoException {
         this(null, nome, email, senha, null, cpfCnpj);
     }
 
-    protected Usuario(Long id, String nome, String email, String senha, String telefone, String cpfCnpj) {
+protected Usuario(Long id, String nome, String email, String senha, String telefone, String cpfCnpj) throws ValidacaoException {
         this.id = id;
-        this.nome = nome;
-        this.email = email;
-        this.senha = senha;
-        this.telefone = telefone;
-        this.cpfCnpj = cpfCnpj;
+        setNome(nome);
+        setEmail(email);
+        setSenha(senha);
+        setTelefone(telefone);
+        setCpfCnpj(cpfCnpj);
     }
 
     /**
@@ -51,23 +53,32 @@ public abstract class Usuario {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNome(String nome) throws ValidacaoException {
+        if (nome == null || nome.trim().length() < 3){
+            throw new ValidacaoException("O nome precisa ter ao menos 3 caracteres.");
+        }
+        this.nome = nome.trim();
     }
 
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setEmail(String email) throws ValidacaoException {
+        if (email == null || !email.contains("@")){
+            throw new ValidacaoException("Email inválido: " + email);
+        }
+            this.email = email.trim().toLowerCase();
     }
 
     public String getSenha() {
         return senha;
     }
 
-    public void setSenha(String senha) {
+    public void setSenha(String senha) throws ValidacaoException {
+        if (senha == null || senha.length() < 6){
+            throw new ValidacaoException("A senha deve ter ao menos 6 caracteres");
+        }
         this.senha = senha;
     }
 
@@ -76,15 +87,22 @@ public abstract class Usuario {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = telefone;
+        this.telefone = telefone != null ? telefone.trim() : null;
     }
 
     public String getCpfCnpj() {
         return cpfCnpj;
     }
 
-    public void setCpfCnpj(String cpfCnpj) {
-        this.cpfCnpj = cpfCnpj;
+    public void setCpfCnpj(String cpfCnpj) throws ValidacaoException {
+        if (cpfCnpj == null || cpfCnpj.trim().isEmpty()) {
+            throw new ValidacaoException("CPF ou CNPJ é obrigatório.");
+        }
+        String apenasDigitos = cpfCnpj.replaceAll("\\D", "");
+        if (apenasDigitos.length() != 11 && apenasDigitos.length() != 14) {
+            throw new ValidacaoException("CPF deve conter 11 digitos e CNPJ 14.");
+        }
+        this.cpfCnpj = apenasDigitos;
     }
 
     @Override

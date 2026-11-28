@@ -56,9 +56,7 @@ public class Endereco {
         this.complemento = complemento;
     }
 
-    public String getHorarioFormatadoOuResumo() {
-        return toString();
-    }
+
 
     public String getBairro() {
         return bairro;
