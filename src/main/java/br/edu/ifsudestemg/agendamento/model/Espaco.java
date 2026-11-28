@@ -1,12 +1,9 @@
 package br.edu.ifsudestemg.agendamento.model;
 
+import br.edu.ifsudestemg.agendamento.exception.ValidacaoException;
 import java.math.BigDecimal;
 import java.util.Objects;
 
-/**
- * Entidade que representa um espaço físico disponibilizado por um {@link Proprietario}
- * e localizado em um {@link Endereco} (relação de composição/associação).
- */
 public class Espaco {
 
     private Long id;
@@ -23,94 +20,69 @@ public class Espaco {
     }
 
     public Espaco(String nome, TipoEspaco tipoEspaco, int capacidadeMaxima, BigDecimal valorHora,
-                  Endereco endereco, Proprietario proprietario) {
+                  Endereco endereco, Proprietario proprietario) throws ValidacaoException {
         this(null, nome, null, tipoEspaco, capacidadeMaxima, valorHora, true, endereco, proprietario);
     }
 
     public Espaco(Long id, String nome, String descricao, TipoEspaco tipoEspaco, int capacidadeMaxima,
-                  BigDecimal valorHora, boolean ativo, Endereco endereco, Proprietario proprietario) {
+                  BigDecimal valorHora, boolean ativo, Endereco endereco, Proprietario proprietario) throws ValidacaoException {
         this.id = id;
-        this.nome = nome;
+        setNome(nome);
         this.descricao = descricao;
-        this.tipoEspaco = tipoEspaco;
-        this.capacidadeMaxima = capacidadeMaxima;
-        this.valorHora = valorHora;
+        setTipoEspaco(tipoEspaco);
+        setCapacidadeMaxima(capacidadeMaxima);
+        setValorHora(valorHora);
         this.ativo = ativo;
         this.endereco = endereco;
         this.proprietario = proprietario;
     }
 
-    public Long getId() {
-        return id;
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getNome() { return nome; }
+    public void setNome(String nome) throws ValidacaoException {
+        if (nome == null || nome.trim().length() < 3) {
+            throw new ValidacaoException("O nome do espaço deve ter pelo menos 3 caracteres.");
+        }
+        this.nome = nome.trim();
     }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getDescricao() { return descricao; }
+    public void setDescricao(String descricao) { this.descricao = descricao; }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
-
-    public TipoEspaco getTipoEspaco() {
-        return tipoEspaco;
-    }
-
-    public void setTipoEspaco(TipoEspaco tipoEspaco) {
+    public TipoEspaco getTipoEspaco() { return tipoEspaco; }
+    public void setTipoEspaco(TipoEspaco tipoEspaco) throws ValidacaoException {
+        if (tipoEspaco == null) {
+            throw new ValidacaoException("O tipo de espaço é obrigatório.");
+        }
         this.tipoEspaco = tipoEspaco;
     }
 
-    public int getCapacidadeMaxima() {
-        return capacidadeMaxima;
-    }
-
-    public void setCapacidadeMaxima(int capacidadeMaxima) {
+    public int getCapacidadeMaxima() { return capacidadeMaxima; }
+    public void setCapacidadeMaxima(int capacidadeMaxima) throws ValidacaoException {
+        if (capacidadeMaxima <= 0) {
+            throw new ValidacaoException("A capacidade máxima deve ser maior que zero.");
+        }
         this.capacidadeMaxima = capacidadeMaxima;
     }
 
-    public BigDecimal getValorHora() {
-        return valorHora;
-    }
-
-    public void setValorHora(BigDecimal valorHora) {
+    public BigDecimal getValorHora() { return valorHora; }
+    public void setValorHora(BigDecimal valorHora) throws ValidacaoException {
+        if (valorHora == null || valorHora.compareTo(BigDecimal.ZERO) < 0) {
+            throw new ValidacaoException("O valor por hora não pode ser nulo ou negativo.");
+        }
         this.valorHora = valorHora;
     }
 
-    public boolean isAtivo() {
-        return ativo;
-    }
+    public boolean isAtivo() { return ativo; }
+    public void setAtivo(boolean ativo) { this.ativo = ativo; }
 
-    public void setAtivo(boolean ativo) {
-        this.ativo = ativo;
-    }
+    public Endereco getEndereco() { return endereco; }
+    public void setEndereco(Endereco endereco) { this.endereco = endereco; }
 
-    public Endereco getEndereco() {
-        return endereco;
-    }
-
-    public void setEndereco(Endereco endereco) {
-        this.endereco = endereco;
-    }
-
-    public Proprietario getProprietario() {
-        return proprietario;
-    }
-
-    public void setProprietario(Proprietario proprietario) {
-        this.proprietario = proprietario;
-    }
+    public Proprietario getProprietario() { return proprietario; }
+    public void setProprietario(Proprietario proprietario) { this.proprietario = proprietario; }
 
     @Override
     public boolean equals(Object o) {
@@ -120,9 +92,7 @@ public class Espaco {
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(id, nome);
-    }
+    public int hashCode() { return Objects.hash(id, nome); }
 
     @Override
     public String toString() {

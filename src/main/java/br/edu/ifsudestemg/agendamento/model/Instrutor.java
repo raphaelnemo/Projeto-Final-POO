@@ -1,4 +1,5 @@
 package br.edu.ifsudestemg.agendamento.model;
+import br.edu.ifsudestemg.agendamento.exception.ValidacaoException;
 
 /**
  * Subclasse concreta que representa o Instrutor responsável por criar e ministrar aulas e oficinas.
@@ -12,16 +13,16 @@ public class Instrutor extends Usuario {
         super();
     }
 
-    public Instrutor(String nome, String email, String senha, String cpfCnpj, String especialidade) {
+    public Instrutor(String nome, String email, String senha, String cpfCnpj, String especialidade) throws ValidacaoException {
         super(nome, email, senha, cpfCnpj);
-        this.especialidade = especialidade;
+        setEspecialidade(especialidade);
     }
 
     public Instrutor(Long id, String nome, String email, String senha, String telefone, String cpfCnpj,
-                     String especialidade, String biografia) {
+                     String especialidade, String biografia) throws ValidacaoException {
         super(id, nome, email, senha, telefone, cpfCnpj);
-        this.especialidade = especialidade;
-        this.biografia = biografia;
+        setEspecialidade(especialidade);
+        setBiografia(biografia);
     }
 
     @Override
@@ -33,8 +34,11 @@ public class Instrutor extends Usuario {
         return especialidade;
     }
 
-    public void setEspecialidade(String especialidade) {
-        this.especialidade = especialidade;
+    public void setEspecialidade(String especialidade) throws ValidacaoException {
+        if (especialidade == null || especialidade.trim().isEmpty()) {
+            throw new ValidacaoException("A especialidade do instrutor é obrigatória.");
+        }
+        this.especialidade = especialidade.trim();
     }
 
     public String getBiografia() {

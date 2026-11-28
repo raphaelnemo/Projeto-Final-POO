@@ -1,5 +1,8 @@
 package br.edu.ifsudestemg.agendamento.model;
 
+import br.edu.ifsudestemg.agendamento.exception.CapacidadeExcedidaException;
+import br.edu.ifsudestemg.agendamento.exception.ValidacaoException;
+
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -27,22 +30,22 @@ public class AulaOficina implements Agendavel {
 
     public AulaOficina(String titulo, ModalidadeAula modalidade, LocalDateTime dataHoraInicio,
                        LocalDateTime dataHoraFim, int vagasTotais, BigDecimal valorInscricao,
-                       Espaco espaco, Instrutor instrutor) {
+                       Espaco espaco, Instrutor instrutor) throws ValidacaoException, CapacidadeExcedidaException {
         this(null, titulo, null, modalidade, dataHoraInicio, dataHoraFim, vagasTotais, valorInscricao, espaco, instrutor);
     }
 
     public AulaOficina(Long id, String titulo, String descricao, ModalidadeAula modalidade,
                        LocalDateTime dataHoraInicio, LocalDateTime dataHoraFim, int vagasTotais,
-                       BigDecimal valorInscricao, Espaco espaco, Instrutor instrutor) {
+                       BigDecimal valorInscricao, Espaco espaco, Instrutor instrutor) throws ValidacaoException, CapacidadeExcedidaException {
         this.id = id;
-        this.titulo = titulo;
+        setTitulo(titulo);
         this.descricao = descricao;
         this.modalidade = modalidade;
-        this.dataHoraInicio = dataHoraInicio;
-        this.dataHoraFim = dataHoraFim;
-        this.vagasTotais = vagasTotais;
-        this.valorInscricao = valorInscricao;
-        this.espaco = espaco;
+        setDataHoraInicio(dataHoraInicio);
+        setDataHoraFim(dataHoraFim);
+        setEspaco(espaco);
+        setVagasTotais(vagasTotais);
+        setValorInscricao(valorInscricao);
         this.instrutor = instrutor;
     }
 
@@ -98,8 +101,11 @@ public class AulaOficina implements Agendavel {
         return titulo;
     }
 
-    public void setTitulo(String titulo) {
-        this.titulo = titulo;
+    public void setTitulo(String titulo) throws ValidacaoException {
+        if (titulo == null || titulo.trim().length() < 3) {
+            throw new ValidacaoException("O título da aula deve ter pelo menos 3 caracteres.");
+        }
+        this.titulo = titulo.trim();
     }
 
     public String getDescricao() {
@@ -107,7 +113,7 @@ public class AulaOficina implements Agendavel {
     }
 
     public void setDescricao(String descricao) {
-        this.descricao = descricao;
+        this.descricao = descricao != null ? descricao.trim() : null;
     }
 
     public ModalidadeAula getModalidade() {
@@ -122,7 +128,10 @@ public class AulaOficina implements Agendavel {
         return dataHoraInicio;
     }
 
-    public void setDataHoraInicio(LocalDateTime dataHoraInicio) {
+    public void setDataHoraInicio(LocalDateTime dataHoraInicio) throws ValidacaoException {
+        if (dataHoraInicio == null) {
+            throw new ValidacaoException("A data e hora de início são obrigatórias.");
+        }
         this.dataHoraInicio = dataHoraInicio;
     }
 
@@ -130,7 +139,10 @@ public class AulaOficina implements Agendavel {
         return dataHoraFim;
     }
 
-    public void setDataHoraFim(LocalDateTime dataHoraFim) {
+    public void setDataHoraFim(LocalDateTime dataHoraFim) throws ValidacaoException {
+        if (dataHoraFim == null || (dataHoraInicio != null && !dataHoraFim.isAfter(dataHoraInicio))) {
+            throw new ValidacaoException("A data/hora de término deve ser posterior ao início.");
+        }
         this.dataHoraFim = dataHoraFim;
     }
 
@@ -138,7 +150,13 @@ public class AulaOficina implements Agendavel {
         return vagasTotais;
     }
 
-    public void setVagasTotais(int vagasTotais) {
+    public void setVagasTotais(int vagasTotais) throws ValidacaoException, CapacidadeExcedidaException {
+        if (vagasTotais <= 0) {
+            throw new ValidacaoException("A quantidade de vagas deve ser maior que zero.");
+        }
+        if (espaco != null && vagasTotais > espaco.getCapacidadeMaxima()) {
+            throw new CapacidadeExcedidaException("As vagas excedem a capacidade máxima do espaço (" + espaco.getCapacidadeMaxima() + ").");
+        }
         this.vagasTotais = vagasTotais;
     }
 
@@ -146,7 +164,10 @@ public class AulaOficina implements Agendavel {
         return valorInscricao;
     }
 
-    public void setValorInscricao(BigDecimal valorInscricao) {
+    public void setValorInscricao(BigDecimal valorInscricao) throws ValidacaoException {
+        if (valorInscricao != null && valorInscricao.compareTo(BigDecimal.ZERO) < 0) {
+            throw new ValidacaoException("O valor de inscrição não pode ser negativo.");
+        }
         this.valorInscricao = valorInscricao;
     }
 
@@ -154,7 +175,10 @@ public class AulaOficina implements Agendavel {
         return espaco;
     }
 
-    public void setEspaco(Espaco espaco) {
+    public void setEspaco(Espaco espaco) throws CapacidadeExcedidaException {
+        if (espaco != null && this.vagasTotais > 0 && this.vagasTotais > espaco.getCapacidadeMaxima()) {
+            throw new CapacidadeExcedidaException("As vagas atuais (" + this.vagasTotais + ") excedem a capacidade do novo espaço (" + espaco.getCapacidadeMaxima() + ").");
+        }
         this.espaco = espaco;
     }
 
