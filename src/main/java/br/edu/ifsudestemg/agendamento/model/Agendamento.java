@@ -30,10 +30,10 @@ public class Agendamento {
     public Agendamento(Long id, LocalDateTime dataSolicitacao, StatusAgendamento status,
                        BigDecimal valorPago, String observacoes, AulaOficina aulaOficina, Aluno aluno) throws ValidacaoException {
         this.id = id;
-        this.dataSolicitacao = dataSolicitacao != null ? dataSolicitacao : LocalDateTime.now();
+        setDataSolicitacao(dataSolicitacao != null ? dataSolicitacao : LocalDateTime.now());
         setStatus(status);
         setValorPago(valorPago);
-        this.observacoes = observacoes;
+        setObservacoes(observacoes);
         setAulaOficina(aulaOficina);
         setAluno(aluno);
     }
@@ -50,7 +50,10 @@ public class Agendamento {
         return dataSolicitacao;
     }
 
-    public void setDataSolicitacao(LocalDateTime dataSolicitacao) {
+    public void setDataSolicitacao(LocalDateTime dataSolicitacao) throws ValidacaoException {
+        if (dataSolicitacao == null) {
+            throw new ValidacaoException("A data de solicitação é obrigatória.");
+        }
         this.dataSolicitacao = dataSolicitacao;
     }
 
@@ -73,6 +76,9 @@ public class Agendamento {
         if (valorPago == null || valorPago.compareTo(BigDecimal.ZERO) < 0) {
             throw new ValidacaoException("O valor pago não pode ser negativo ou nulo.");
         }
+        if (valorPago.scale() > 2 || (valorPago.precision() - valorPago.scale()) > 8) {
+            throw new ValidacaoException("O valor pago excede o limite permitido (máximo 8 dígitos inteiros e 2 decimais).");
+        }
         this.valorPago = valorPago;
     }
 
@@ -80,7 +86,10 @@ public class Agendamento {
         return observacoes;
     }
 
-    public void setObservacoes(String observacoes) {
+    public void setObservacoes(String observacoes) throws ValidacaoException {
+        if (observacoes != null && observacoes.trim().length() > 255) {
+            throw new ValidacaoException("As observações devem ter no máximo 255 caracteres.");
+        }
         this.observacoes = observacoes != null ? observacoes.trim() : null;
     }
 
