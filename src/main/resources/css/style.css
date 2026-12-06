@@ -1,34 +1,130 @@
-/* ============================================================================
- * Folha de Estilo Global - Sistema de Agendamento de Aulas e Oficinas
- * TODO: Dudu (Eduardo) - Personalizar cores, fontes, espaçamentos e estados hover
- * ============================================================================ */
-
 .root {
-    -fx-font-family: "Segoe UI", "System", sans-serif;
-    -fx-background-color: #f8fafc;
+    -fx-font-family: "Segoe UI", "System";
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f5f7;
+}
+
+.topo-barra {
+    -fx-background-color: #1f2937;
+}
+
+.topo-barra .label {
+    -fx-text-fill: #ffffff;
+}
+
+.painel-formulario {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 14px;
+}
+
+.titulo-secao {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111827;
+}
+
+.label {
+    -fx-text-fill: #374151;
 }
 
 .button {
-    -fx-background-color: #2563eb;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 6px;
-    -fx-padding: 7px 14px;
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #1f2937;
+    -fx-background-radius: 3px;
+    -fx-border-radius: 3px;
+    -fx-border-color: #d1d5db;
+    -fx-padding: 7px 12px;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #1d4ed8;
+    -fx-background-color: #d1d5db;
 }
 
-.text-field, .password-field, .text-area, .combo-box, .date-picker {
-    -fx-background-radius: 5px;
-    -fx-border-radius: 5px;
-    -fx-border-color: #cbd5e1;
+.botao-primario {
+    -fx-background-color: #1d4ed8;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #1d4ed8;
+}
+
+.botao-primario:hover {
+    -fx-background-color: #1e40af;
+    -fx-border-color: #1e40af;
+}
+
+.botao-secundario {
+    -fx-background-color: #e5e7eb;
+    -fx-text-fill: #1f2937;
+}
+
+.botao-perigo {
+    -fx-background-color: #b91c1c;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #b91c1c;
+}
+
+.botao-perigo:hover {
+    -fx-background-color: #991b1b;
+    -fx-border-color: #991b1b;
+}
+
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+    -fx-padding: 6px 8px;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #6b7280;
 }
 
 .table-view {
-    -fx-background-radius: 6px;
-    -fx-border-radius: 6px;
-    -fx-border-color: #cbd5e1;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #f3f4f6;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: transparent #d1d5db #d1d5db transparent;
+}
+
+.table-row-cell {
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e5e7eb;
+    -fx-text-background-color: #111827;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
 }

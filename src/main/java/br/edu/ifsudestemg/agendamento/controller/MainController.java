@@ -1,5 +1,7 @@
 package br.edu.ifsudestemg.agendamento.controller;
 
+import java.io.IOException;
+
 import br.edu.ifsudestemg.agendamento.App;
 import br.edu.ifsudestemg.agendamento.dao.UsuarioDAO;
 import br.edu.ifsudestemg.agendamento.dao.impl.UsuarioDAOJDBC;
@@ -9,8 +11,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-
-import java.io.IOException;
 
 /**
  * Controlador da tela inicial (MainView.fxml) responsável pelo login,
@@ -32,6 +32,15 @@ public class MainController {
 
     @FXML
     private ComboBox<String> cbTipoUsuario;
+
+    @FXML
+    private TextField txtCpfCnpj;
+
+    @FXML
+    private TextField txtTelefone;
+
+    @FXML
+    private TextField txtDadoEspecifico;
 
     @FXML
     private Button btnEntrar;
