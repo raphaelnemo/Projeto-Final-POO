@@ -10,47 +10,45 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<!-- TODO: Dudu (Eduardo) - Refinar layout no Scene Builder mantendo os fx:id para o Guilherme -->
-<BorderPane prefHeight="540.0" prefWidth="820.0"
+<BorderPane prefHeight="580.0" prefWidth="900.0"
             stylesheets="@../css/style.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.edu.ifsudestemg.agendamento.controller.AgendamentoController">
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #b45309;">
+        <HBox alignment="CENTER_LEFT" styleClass="topo-barra">
             <padding>
                 <Insets bottom="14.0" left="20.0" right="20.0" top="14.0"/>
             </padding>
-            <Label text="Inscrição e Consulta de Aulas (Aluno)" textFill="WHITE">
-                <font>
-                    <Font name="System Bold" size="18.0"/>
-                </font>
-            </Label>
+            <Label styleClass="titulo-secao" text="Inscrição e consulta de aulas"/>
         </HBox>
     </top>
 
     <left>
-        <VBox prefWidth="310.0" spacing="10.0">
+        <VBox prefWidth="330.0" spacing="10.0">
             <padding>
-                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
+                <Insets bottom="15.0" left="15.0" right="10.0" top="15.0"/>
             </padding>
-            <Label text="Realizar Inscrição">
-                <font>
-                    <Font name="System Bold" size="14.0"/>
-                </font>
-            </Label>
-            <ComboBox fx:id="cbAulaDisponivel" maxWidth="Infinity" promptText="Selecione a Aula / Oficina"/>
-            <TextField fx:id="txtObservacoes" promptText="Observações da inscrição"/>
-
-            <HBox spacing="8.0">
-                <Button onAction="#handleConfirmarInscricao" text="Inscrever-se"/>
-                <Button onAction="#handleCancelarInscricao" text="Cancelar Inscrição"/>
-            </HBox>
-            <Button maxWidth="Infinity" onAction="#handleVoltar" text="Voltar ao Menu Principal"/>
-            <Label fx:id="lblStatusAgendamento" wrapText="true"/>
+            <VBox spacing="9.0" styleClass="painel-formulario">
+                <Label styleClass="titulo-secao" text="Realizar inscrição"/>
+                <Label text="Filtrar por Modalidade"/>
+                <ComboBox fx:id="cbFiltroModalidade" maxWidth="Infinity" promptText="Todas"/>
+                <Label text="Aula disponível"/>
+                <ComboBox fx:id="cbAulaDisponivel" maxWidth="Infinity" promptText="Selecione a aula"/>
+                <Label text="Observações"/>
+                <TextField fx:id="txtObservacoes" promptText="Observações"/>
+                <HBox spacing="8.0">
+                    <Button maxWidth="Infinity" onAction="#handleConfirmarInscricao"
+                            styleClass="botao-primario" text="Inscrever-se" HBox.hgrow="ALWAYS"/>
+                    <Button maxWidth="Infinity" onAction="#handleCancelarInscricao"
+                            styleClass="botao-perigo" text="Cancelar" HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Button maxWidth="Infinity" onAction="#handleVoltar"
+                        styleClass="botao-secundario" text="Voltar ao menu"/>
+                <Label fx:id="lblStatusAgendamento" wrapText="true"/>
+            </VBox>
         </VBox>
     </left>
 
@@ -59,17 +57,13 @@
             <padding>
                 <Insets bottom="15.0" left="10.0" right="15.0" top="15.0"/>
             </padding>
-            <Label text="Meus Agendamentos / Inscrições">
-                <font>
-                    <Font name="System Bold" size="14.0"/>
-                </font>
-            </Label>
-            <TableView fx:id="tabelaAgendamentos" VBox.vgrow="ALWAYS">
+            <Label styleClass="titulo-secao" text="Meus agendamentos"/>
+            <TableView fx:id="tabelaAgendamentos" columnResizePolicy="CONSTRAINED_RESIZE_POLICY" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" prefWidth="60.0" text="ID"/>
                     <TableColumn fx:id="colAula" prefWidth="200.0" text="Aula / Oficina"/>
                     <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status"/>
-                    <TableColumn fx:id="colValorPago" prefWidth="110.0" text="Valor Pago (R$)"/>
+                    <TableColumn fx:id="colValorPago" prefWidth="110.0" text="Valor pago (R$)"/>
                 </columns>
             </TableView>
         </VBox>

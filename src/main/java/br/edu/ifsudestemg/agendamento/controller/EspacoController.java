@@ -1,5 +1,8 @@
 package br.edu.ifsudestemg.agendamento.controller;
 
+import java.io.IOException;
+import java.math.BigDecimal;
+
 import br.edu.ifsudestemg.agendamento.App;
 import br.edu.ifsudestemg.agendamento.dao.EspacoDAO;
 import br.edu.ifsudestemg.agendamento.dao.impl.EspacoDAOJDBC;
@@ -12,9 +15,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-
-import java.io.IOException;
-import java.math.BigDecimal;
 
 /**
  * Controlador da tela de gestão de espaços físicos pelo Proprietário (EspacoView.fxml).
@@ -36,8 +36,27 @@ public class EspacoController {
     @FXML
     private TextField txtValorHora;
 
+    
     @FXML
-    private TextField txtEnderecoResumo;
+    private TextField txtLogradouro;
+
+    @FXML
+    private TextField txtNumero;
+
+    @FXML
+    private TextField txtComplemento;
+
+    @FXML
+    private TextField txtBairro;
+
+    @FXML
+    private TextField txtCep;
+
+    @FXML
+    private TextField txtCidade;
+
+    @FXML
+    private TextField txtUf;
 
     @FXML
     private TextArea txtDescricao;

@@ -5,6 +5,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
@@ -12,59 +13,69 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<!-- TODO: Dudu (Eduardo) - Refinar layout no Scene Builder mantendo os fx:id para o Guilherme -->
-<BorderPane prefHeight="540.0" prefWidth="820.0"
+<BorderPane prefHeight="620.0" prefWidth="920.0"
             stylesheets="@../css/style.css"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="br.edu.ifsudestemg.agendamento.controller.AulaController">
 
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #4338ca;">
+        <HBox alignment="CENTER_LEFT" styleClass="topo-barra">
             <padding>
                 <Insets bottom="14.0" left="20.0" right="20.0" top="14.0"/>
             </padding>
-            <Label text="Criação de Aulas e Oficinas (Instrutor)" textFill="WHITE">
-                <font>
-                    <Font name="System Bold" size="18.0"/>
-                </font>
-            </Label>
+            <Label styleClass="titulo-secao" text="Criação de aulas e oficinas"/>
         </HBox>
     </top>
 
     <left>
-        <VBox prefWidth="320.0" spacing="8.0">
-            <padding>
-                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0"/>
-            </padding>
-            <Label text="Nova Aula / Oficina">
-                <font>
-                    <Font name="System Bold" size="14.0"/>
-                </font>
-            </Label>
-            <TextField fx:id="txtTituloAula" promptText="Título da Aula ou Oficina"/>
-            <ComboBox fx:id="cbModalidade" maxWidth="Infinity" promptText="Modalidade"/>
-            <ComboBox fx:id="cbEspaco" maxWidth="Infinity" promptText="Selecione o Espaço Físico"/>
-            <DatePicker fx:id="dpDataAula" maxWidth="Infinity" promptText="Data da Aula"/>
-            <HBox spacing="8.0">
-                <TextField fx:id="txtHoraInicio" promptText="Início (HH:mm)" HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="txtHoraFim" promptText="Fim (HH:mm)" HBox.hgrow="ALWAYS"/>
-            </HBox>
-            <HBox spacing="8.0">
-                <TextField fx:id="txtVagas" promptText="Nº de Vagas" HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="txtValorInscricao" promptText="Inscrição (R$)" HBox.hgrow="ALWAYS"/>
-            </HBox>
-            <TextArea fx:id="txtDescricaoAula" prefRowCount="3" promptText="Ementa / Materiais necessários"/>
-
-            <HBox spacing="8.0">
-                <Button onAction="#handleCadastrarAula" text="Salvar Aula"/>
-                <Button onAction="#handleCancelarAula" text="Remover"/>
-                <Button onAction="#handleVoltar" text="Voltar"/>
-            </HBox>
-            <Label fx:id="lblStatusAula" wrapText="true"/>
-        </VBox>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="365.0">
+            <content>
+                <VBox spacing="9.0" styleClass="painel-formulario">
+                    <Label styleClass="titulo-secao" text="Dados da aula"/>
+                    <Label text="Título"/>
+                    <TextField fx:id="txtTituloAula" promptText="Título da aula"/>
+                    <Label text="Modalidade"/>
+                    <ComboBox fx:id="cbModalidade" maxWidth="Infinity" promptText="Selecione a modalidade"/>
+                    <Label text="Espaço"/>
+                    <ComboBox fx:id="cbEspaco" maxWidth="Infinity" promptText="Selecione o espaço"/>
+                    <Label text="Data"/>
+                    <DatePicker fx:id="dpDataAula" maxWidth="Infinity" promptText="Data da aula"/>
+                    <HBox spacing="8.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Hora de início"/>
+                            <TextField fx:id="txtHoraInicio" promptText="14:00"/>
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Hora de término"/>
+                            <TextField fx:id="txtHoraFim" promptText="16:00"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="8.0">
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Vagas"/>
+                            <TextField fx:id="txtVagas" promptText="Número de vagas"/>
+                        </VBox>
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <Label text="Valor da inscrição"/>
+                            <TextField fx:id="txtValorInscricao" promptText="0,00"/>
+                        </VBox>
+                    </HBox>
+                    <Label text="Descrição"/>
+                    <TextArea fx:id="txtDescricaoAula" prefRowCount="3" promptText="Descrição da aula" wrapText="true"/>
+                    <HBox spacing="6.0">
+                        <Button maxWidth="Infinity" onAction="#handleCadastrarAula"
+                                styleClass="botao-primario" text="Salvar" HBox.hgrow="ALWAYS"/>
+                        <Button maxWidth="Infinity" onAction="#handleCancelarAula"
+                                styleClass="botao-perigo" text="Remover" HBox.hgrow="ALWAYS"/>
+                        <Button maxWidth="Infinity" onAction="#handleVoltar"
+                                styleClass="botao-secundario" text="Voltar" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <Label fx:id="lblStatusAula" wrapText="true"/>
+                </VBox>
+            </content>
+        </ScrollPane>
     </left>
 
     <center>
@@ -72,12 +83,8 @@
             <padding>
                 <Insets bottom="15.0" left="10.0" right="15.0" top="15.0"/>
             </padding>
-            <Label text="Aulas e Oficinas Programadas">
-                <font>
-                    <Font name="System Bold" size="14.0"/>
-                </font>
-            </Label>
-            <TableView fx:id="tabelaAulas" VBox.vgrow="ALWAYS">
+            <Label styleClass="titulo-secao" text="Aulas e oficinas programadas"/>
+            <TableView fx:id="tabelaAulas" columnResizePolicy="CONSTRAINED_RESIZE_POLICY" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" prefWidth="50.0" text="ID"/>
                     <TableColumn fx:id="colTitulo" prefWidth="180.0" text="Título"/>
