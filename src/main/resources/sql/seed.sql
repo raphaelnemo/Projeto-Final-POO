@@ -8,9 +8,9 @@ USE db_agendamento_aulas;
 -- 1. Usuários iniciais (Proprietário, Instrutor e Aluno)
 INSERT INTO usuarios (nome, email, senha, telefone, cpf_cnpj, tipo_usuario, chave_pix, especialidade, biografia, matricula, interesses)
 VALUES
-    ('Carlos Mendes (Proprietário)', 'carlos@espacos.com', '123456', '(32) 99999-1111', '111.222.333-44', 'PROPRIETARIO', 'carlos@pix.com.br', NULL, NULL, NULL, NULL),
-    ('Profa. Mariana Souza (Instrutora)', 'mariana@oficinas.com', '123456', '(32) 99999-2222', '222.333.444-55', 'INSTRUTOR', NULL, 'Robótica e Programação', 'Mestre em Ciência da Computação e instrutora de oficinas práticas.', NULL, NULL),
-    ('Lucas Oliveira (Aluno)', 'lucas@aluno.edu.br', '123456', '(32) 99999-3333', '333.444.555-66', 'ALUNO', NULL, NULL, NULL, '20261001', 'Tecnologia, Programação, Música');
+    ('Carlos Mendes (Proprietário)', 'carlos@espacos.com', 'p1$600000$VJ1mwF21eoGcQLNpxpT3LA$uNQW2JNGKRMvgiPX7P-7ktSXbrHivKvrq2rv1IvDAz0', '(32) 99999-1111', '111.222.333-44', 'PROPRIETARIO', 'carlos@pix.com.br', NULL, NULL, NULL, NULL),
+    ('Profa. Mariana Souza (Instrutora)', 'mariana@oficinas.com', 'p1$600000$SD0E1jQ_y-Sr7fQbDtCrAA$YOfUJimoyPfW948wJCv8jdRYA3R7xy7xI6T4iighDvI', '(32) 99999-2222', '222.333.444-55', 'INSTRUTOR', NULL, 'Robótica e Programação', 'Mestre em Ciência da Computação e instrutora de oficinas práticas.', NULL, NULL),
+    ('Lucas Oliveira (Aluno)', 'lucas@aluno.edu.br', 'p1$600000$bg4OKMLplYSUbpdB1EoUDA$4ni_H6mCVHPKMZ6DlYLfRN7DqEtpSiS6bwp1TNuvY9M', '(32) 99999-3333', '333.444.555-66', 'ALUNO', NULL, NULL, NULL, '20261001', 'Tecnologia, Programação, Música');
 
 -- 2. Espaços Físicos iniciais
 INSERT INTO espacos (nome, descricao, tipo_espaco, capacidade_maxima, valor_hora, ativo, logradouro, numero, complemento, bairro, cidade, uf, cep, proprietario_id)
