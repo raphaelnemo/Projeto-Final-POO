@@ -10,6 +10,8 @@ O sistema conecta **Proprietários** (que disponibilizam espaços físicos ocios
 
 Para que cada integrante da equipe se localize rapidamente nos pacotes, classes, arquivos e requisitos do edital, consulte os guias em PDF disponíveis em [`docs/guias-integrantes/`](docs/guias-integrantes/):
 
+O diagrama de classes UML revisado e adotado como versão definitiva está em [`docs/UML_Grupo04.pdf`](docs/UML_Grupo04.pdf).
+
 | Integrante | Frente Principal | Guia em PDF | Branch Sugerida |
 | :--- | :--- | :--- | :--- |
 | **1. Daniel** | Banco de Dados, Scripts SQL (`schema.sql` / `seed.sql`), MER/DER e `ConnectionFactory` | [01-Guia-Daniel-Banco-de-Dados-e-MER.pdf](docs/guias-integrantes/01-Guia-Daniel-Banco-de-Dados-e-MER.pdf) | `feature/database` |
